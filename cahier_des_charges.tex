@@ -1,0 +1,84 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+\title{Cahier des Charges\\ \large Projet : SympTrack}
+\author{Équipe de Développement}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\subsection{Contexte}
+Dans le cadre d'un projet universitaire, nous développons \textbf{SympTrack}, une application mobile innovante de suivi des symptômes médicaux. Le projet vise à faciliter la communication entre les patients et les professionnels de la santé, tout en tirant parti de l'intelligence artificielle pour l'analyse et la traduction des symptômes. 
+
+\subsection{Objectifs}
+L'objectif principal est de fournir une plateforme permettant :
+\begin{itemize}
+    \item Aux patients de consigner leurs symptômes de manière intuitive.
+    \item Aux médecins de surveiller l'état de santé de leurs patients en temps réel.
+    \item D'analyser les symptômes grâce à un module d'IA (NLP/LLM) pour générer des scores de risque et des alertes.
+    \item De supporter les dialectes locaux, notamment le Darija marocain, en utilisant un LLM local.
+\end{itemize}
+
+\section{Description du Projet}
+SympTrack est une application mobile cross-platform (iOS \& Android) dotée d'une interface utilisateur axée sur le domaine médical (thème sombre par défaut pour réduire la fatigue oculaire). L'application propose un système d'authentification basé sur les rôles avec deux profils distincts : Patient et Médecin.
+
+\section{Spécifications Fonctionnelles}
+\subsection{Espace Patient}
+\begin{itemize}
+    \item \textbf{Authentification :} Inscription et connexion sécurisées.
+    \item \textbf{Saisie des symptômes :} Interface permettant de décrire les symptômes (texte libre).
+    \item \textbf{Support dialectal (Darija) :} Possibilité de saisir les symptômes en Darija. Le système s'occupe de la traduction vers le français.
+    \item \textbf{Historique :} Consultation de l'historique des soumissions.
+    \item \textbf{Réception d'alertes :} Réception des consignes ou alertes médicales, traduites dans la langue/dialecte du patient.
+\end{itemize}
+
+\subsection{Espace Médecin}
+\begin{itemize}
+    \item \textbf{Authentification :} Connexion au compte professionnel de santé.
+    \item \textbf{Tableau de bord (Dashboard) :} Vue d'ensemble des patients assignés ou suivis.
+    \item \textbf{Gestion des alertes :} Réception en temps réel d'alertes basées sur le score de risque généré par l'IA.
+    \item \textbf{Consultation des dossiers :} Accès à l'historique et aux détails des symptômes rapportés par chaque patient.
+\end{itemize}
+
+\subsection{Module d'Intelligence Artificielle}
+\begin{itemize}
+    \item \textbf{Traduction Bidirectionnelle :} Traduction des symptômes du Darija vers le Français pour l'analyse, et traduction des retours/alertes du Français vers le Darija pour le patient.
+    \item \textbf{Analyse et Scoring :} Extraction d'entités médicales (via des outils comme spaCy) et évaluation du niveau de gravité (score de risque) pour déclencher des alertes automatiques.
+\end{itemize}
+
+\section{Spécifications Techniques}
+\subsection{Frontend (Application Mobile)}
+\begin{itemize}
+    \item \textbf{Framework :} React Native.
+    \item \textbf{Outils :} Expo et Expo Router.
+    \item \textbf{Design :} Interface utilisateur soignée, palette de couleurs médicales (thème sombre).
+\end{itemize}
+
+\subsection{Backend (Serveur et API)}
+\begin{itemize}
+    \item \textbf{Langage et Framework :} Python avec FastAPI.
+    \item \textbf{Modèle de Langage (LLM) :} Intégration d'Ollama en local avec le modèle \texttt{phi3:mini} pour la traduction et l'analyse avancée, assurant la confidentialité des données sans dépendre de services cloud externes.
+\end{itemize}
+
+\subsection{Architecture Globale}
+Le backend expose des API RESTful consommées par l'application mobile. Le traitement IA (notamment via le LLM local) pouvant introduire une certaine latence, l'architecture prévoit des mécanismes asynchrones, la gestion des timeouts, et des mécanismes de "fallback" (repli) pour garantir la robustesse du système.
+
+\section{Contraintes et Exigences}
+\begin{itemize}
+    \item \textbf{Performance :} Le backend doit gérer les requêtes vers Ollama de manière asynchrone pour ne pas bloquer les utilisateurs.
+    \item \textbf{Fiabilité :} Si le LLM local est surchargé ou indisponible, une solution de repli doit pouvoir prendre le relais (par exemple, une API de traduction classique ou des réponses conservatrices de sécurité).
+    \item \textbf{Confidentialité :} Les données de santé étant sensibles, le traitement en local (grâce à Ollama) permet de limiter l'exposition et l'envoi de données vers des serveurs tiers.
+\end{itemize}
+
+\end{document}
