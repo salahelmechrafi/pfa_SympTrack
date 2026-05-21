@@ -1,0 +1,40 @@
+{
+  "description_fr": "",
+  "entities": [
+    {
+      "text": "headache",
+      "label": "SYMPTOME",
+      "start": -1,
+      "end": -1
+    },
+    {
+      "text": "nausea",
+      "label": "SYMPTOME",
+      "start": -1,
+      "end": -1
+    }
+  ],
+  "entities_json": "[{\"text\": \"headache\", \"label\": \"SYMPTOME\", \"start\": -1, \"end\": -1}, {\"text\": \"nausea\", \"label\": \"SYMPTOME\", \"start\": -1, \"end\": -1}]",
+  "risk_score": 0.75,
+  "risk_level": "CRITICAL",
+  "alert_message": "⚠️ Votre analyse indique un risque critique concernant headache, nausea. Consultez un médecin immédiatement ou appelez le 15 (SAMU).",
+  "alert_type": "CRITICAL",
+  "diagnoses": [
+    {
+      "disease": "Maladie 1",
+      "p": 80,
+      "probability": 80
+    },
+    {
+      "disease": "Maladie 2",
+      "p": 10,
+      "probability": 10
+    },
+    {
+      "disease": "Maladie 3",
+      "p": 10,
+      "probability": 10
+    }
+  ],
+  "diagnoses_json": "[{\"disease\": \"Maladie 1\", \"p\": 80, \"probability\": 80}, {\"disease\": \"Maladie 2\", \"p\": 10, \"probability\": 10}, {\"disease\": \"Maladie 3\", \"p\": 10, \"probability\": 10}]"
+}
